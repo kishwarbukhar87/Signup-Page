@@ -4,6 +4,9 @@
   box-sizing: border-box;
   font-family: 'Open Sans', sans-serif;
 }
+html, body {
+  height: 100%;
+}
 
 body {
   font-size: 12px;
@@ -12,7 +15,9 @@ body {
   align-items: center;
   min-height: 100vh;
   background: #f4f4f9;
-  
+  overflow-x: hidden;   
+  overflow-y: auto;
+  padding: 20px 0;     
 }
 
 .name-fields {
@@ -20,55 +25,62 @@ body {
   gap: 10px;
 }
 
-
 .signup-container {
   display: flex;
+  flex-wrap: wrap;    
   width: 100%;
   background: white;
-  overflow: hidden;
+  overflow: visible;
   align-items: center;
-  padding: 0px 110px;
-  /* padding-bottom: 40px; */
-  gap: 160px
+  justify-content: center;
+  gap: 120px;
+  min-height: 100vh;   
+  height: auto;        
+  padding: 0 80px;
 }
-.left-group svg {
-  width: 80px;
-  height: 80px;
-  margin-bottom: 20px; 
-}
-.left-group h4 {
-  font-size: 38.25px;
-  font-weight: 700;
-  color: #000;
-  margin: 10px;
-  text-align: center;
-}
+
 .left-group {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; 
-  position: relative;
+  justify-content: center; 
+  text-align: center;
+  width: 100%;
+}
+
+.left-group svg {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 20px; 
+}
+
+.left-group h4 {
+  font-size: 2.40rem;
+  font-weight: 700;
+  color: #000;
+  margin: 10px 0;
+  padding-bottom: 25px;
 }
 
 .left-group img {
-  width: 320px;
+  width: 100%;
+  max-width: 300px;
   height: auto;
-  padding-left: 15px;
   object-fit: cover;
 }
 
-
 .right-group {
-  flex: 1;
-  width: 30%;
-  padding: 50px 40px;
+  width: 100%;
+  min-width: 100px;
+  max-width: 470px;
+  height: 100vh;
+  padding: 40px 60px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background-color: #484C7F;
-  height: 100vh;
+  background-color: #484c7f;
+  border-radius: 12px;
 }
 
 .right-group h2 {
@@ -85,16 +97,16 @@ body {
 }
 
 .input-group {
-  margin-bottom: 5px;
+  margin-bottom: 10px;
   position: relative;
 }
+
 input::placeholder,
 textarea::placeholder {
   color: #9b9999;
-  font-size: 18px;
-  font-weight: 400;
-  font-family: "Open Sans", Inter, Roboto, sans-serif;
+  font-size: 16px;
 }
+
 .input-group label {
   font-size: 13.5px;
   font-weight: 400;
@@ -105,14 +117,12 @@ textarea::placeholder {
 
 .input-group input {
   width: 100%;
-  height: 60px;
+  height: 50px;
   padding: 12px;
   border: 1px solid #ddd;
   border-radius: 10px;
-  font-size: 18px;
+  font-size: 16px;
   background-color: #eeeeee;
-
-
 }
 
 .input-group input:focus {
@@ -121,7 +131,6 @@ textarea::placeholder {
   background-color: white;
 }
 
-
 .password-group i {
   position: absolute;
   right: 12px;
@@ -129,11 +138,8 @@ textarea::placeholder {
   transform: translateY(-50%);
   cursor: pointer;
   color: #000;
-  font-size: 23px;
-  font-weight: bold;
-
+  font-size: 20px;
 }
-
 
 .input-group input[type="checkbox"] {
   width: auto;
@@ -148,33 +154,26 @@ textarea::placeholder {
 .terms {
   display: flex;
   align-items: center;
-  gap: 2px;
- 
+  gap: 4px;
 }
 
-
-.chk-lebal{
+.chk-lebal {
   color: #eeeeee;
   font-size: 13.5px;
   font-weight: 400;
-}
-.term:hover {
-  text-decoration: underline;
-  
-  
 }
 
 button {
   background: #ffffff;
   color: #000;
-  padding: 12px;          
+  padding: 12px;
   border: none;
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
-  width: 30%;               
-  margin: 15px auto;       
-  display: block;           
+  width: 30%;
+  margin: 15px auto;
+  display: block;
   text-align: center;
 }
 
@@ -188,20 +187,6 @@ button {
   text-decoration: underline;
 }
 
-
-@media only screen and (max-width: 768px) {
-  .signup-container {
-    flex-direction: column;
-  }
-
-  .left-group {
-    order: -1;
-  }
-
-  .right-group {
-    padding: 30px 20px;
-  }
-}
 .error-msg {
   display: none;    
   color: red;
@@ -211,4 +196,53 @@ button {
 
 .error-msg.show {
   display: block;    
+}
+
+
+@media (max-width: 1024px) {
+  .signup-container {
+    padding: 40px;
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .signup-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    min-height: auto; 
+    overflow: visible;  
+  }
+
+  .left-group {
+    display: none;  
+  }
+
+  .right-group {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    padding: 30px 20px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .right-group h2 {
+    font-size: 20px;
+  }
+
+  .right-group p {
+    font-size: 12px;
+  }
+
+  .input-group input {
+    font-size: 14px;
+    height: 45px;
+  }
 }
