@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="signup-container">
+      <div class="left-group">
+        <div>
+          <svg
+            width="100%"
+            height="100%"
+            viewBox="0 0 64 64"
+            fill="none"
+            style="padding: 0px; margin: 0px"
+          >
+            <circle
+              cx="32"
+              cy="32"
+              r="30"
+              fill="#484c7f"
+              opacity="0.12"
+            ></circle>
+            <circle cx="32" cy="28" r="10" fill="#fff"></circle>
+            <ellipse cx="32" cy="44" rx="14" ry="8" fill="#fff"></ellipse>
+            <path
+              d="M32 18c5.523 0 10 4.477 10 10s-4.477 10-10 10-10-4.477-10-10 4.477-10 10-10zm0 2c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8z"
+              fill="#484c7f"
+            ></path>
+            <path
+              d="M18 36c-2.21 0-4 1.79-4 4v2c0 2.21 1.79 4 4 4h2v-2h-2a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2v-2h-2zm28 0c2.21 0 4 1.79 4 4v2c0 2.21-1.79 4-4 4h-2v-2h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2v-2h2z"
+              fill="#484c7f"
+            ></path>
+            <rect
+              x="30"
+              y="46"
+              width="4"
+              height="8"
+              rx="2"
+              fill="#484c7f"
+            ></rect>
+            <rect
+              x="28"
+              y="54"
+              width="8"
+              height="2"
+              rx="1"
+              fill="#484c7f"
+            ></rect>
+          </svg>
+        </div>
+        <h4>TGS-AGENT</h4>
+        <img
+          src="assets/images/login-img.b36c8fbd17b96828d9ba0900b843d21c.svg"
+          alt=""
+        />
+      </div>
+      <div class="right-group">
+        <h2>Create your account</h2>
+        <p>Free access to our dashboard.</p>
+        <form class="signup-form">
+          <div class="input-group">
+            <label>Full name</label>
+            <div class="name-fields">
+              <input
+                class="fullname"
+                type="text"
+                id="firstname"
+                placeholder="First name"
+                required
+              />
+              <input
+                class="secondname"
+                type="text"
+                id="lastname"
+                placeholder="Last name"
+                required
+              />
+            </div>
+            <div id="firstNameError" class="error-msg">
+              Firstname must be of 3 characters atleast
+            </div>
+            <div id="lastNameError" class="error-msg">
+              Lastname must be of 2 characters atleast
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email address"
+              required
+            /><br />
+            <div id="emailError" class="error-msg">
+              Please enter a valid email address
+            </div>
+          </div>
+          <div class="input-group password-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Create a password"
+              required
+            />
+            <i class="far fa-eye"></i>
+        </div>
+        <div id="passwordError" class="error-msg">
+          Password must be at least 8 characters, 1 uppercase, 1 number, and 1 special character
+        </div>
+          <div class="input-group password-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirm-password"
+              placeholder="Confirm your password"
+              required
+            />
+            <i class="far fa-eye"></i>
+        </div>
+        <div id="confirmError" class="error-msg">
+          Passwords do not match
+        </div>
+          <div class="terms">
+            <input type="checkbox" id="chkbox" class="check-box" required />
+            <label class="chk-lebal" for="chkbox"
+              >I accept the <span class="term">Term and Conditions</span></label
+            ><br />
+          </div>
+          <div class="text-group input-group">
+            <button class="btn">SIGN UP</button>
+            <p>
+              Already have an account?
+              <a href="#" class="singin">Sign in here</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
